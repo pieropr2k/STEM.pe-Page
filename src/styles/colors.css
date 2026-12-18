@@ -1,0 +1,17 @@
+/* Valores por tema. Tailwind los consume desde tailwind.css (@theme inline). */
+:root, [data-theme="dark"] {
+  --ground: #0b1721; --surface: #122230; --surface-raised: #1a2f40; --line: #24405a;
+  --ink: #f2f7fa; --ink-muted: #9fb6c6;
+  --brand: #4bbee6; --brand-strong: #8ed9f2; --brand-tint: #16384a;
+  --on-brand: var(--ground);
+  --signal-ok: #5fd3a0; --signal-warn: #f5c25b; --signal-error: #ff7a7a;
+  --glow: 0 0 32px rgba(75, 190, 230, 0.25);
+}
+[data-theme="light"] {
+  --ground: #f4f8fb; --surface: #ffffff; --surface-raised: #eaf1f6; --line: #cfdce6;
+  --ink: #0b1721; --ink-muted: #4a6072;
+  --brand: #0b6e94; --brand-strong: #075675; --brand-tint: #ddf1f9;
+  --on-brand: #ffffff;
+  --signal-ok: #137a4f; --signal-warn: #8a5a00; --signal-error: #b42323;
+  --glow: 0 8px 24px rgba(11, 39, 58, 0.12);
+}

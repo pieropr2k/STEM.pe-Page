@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Colores: apuntan a las variables de colors.css, así el cambio de tema sigue funcionando. */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-tint: var(--brand-tint);
+  --color-on-brand: var(--on-brand);
+  --color-signal-ok: var(--signal-ok);
+  --color-signal-warn: var(--signal-warn);
+  --color-signal-error: var(--signal-error);
+  --shadow-glow: var(--glow);
+}
+
+@theme {
+  --font-display: "Segoe UI", "Open Sans", system-ui, sans-serif;
+  --font-logo: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-display: 56px;   --text-display--line-height: 60px;
+  --text-h1: 40px;        --text-h1--line-height: 46px;
+  --text-h2: 32px;        --text-h2--line-height: 38px;
+  --text-h3: 24px;        --text-h3--line-height: 30px;
+  --text-body-lg: 18px;   --text-body-lg--line-height: 28px;
+  --text-body: 16px;      --text-body--line-height: 26px;
+  --text-small: 14px;     --text-small--line-height: 20px;
+  --text-label: 13px;     --text-label--line-height: 18px;
+  --text-code: 14px;      --text-code--line-height: 22px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --container-wrap: 1120px;
+
+  --animate-stem-fade: stem-fade 0.25s ease both;
+  --animate-stem-pop: stem-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+  @keyframes stem-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes stem-pop {
+    from { opacity: 0; transform: translateY(24px) scale(0.94); }
+    to { opacity: 1; transform: none; }
+  }
+
+  --animate-stem-rise: stem-rise 0.6s ease both;
+  @keyframes stem-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); }
+  a { color: var(--brand-strong); text-decoration: underline; }
+  a:hover { color: var(--ink); }
+}
